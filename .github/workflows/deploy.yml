@@ -1,0 +1,17 @@
+name: Deploy to Sprite
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'deploy.py'
+      - 'agent.py'
+      - '.github/workflows/deploy.yml'
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy personal agent to Fly.io Sprite
+        env:
+          SPRITES_TOKEN: ${{ secrets.SPRITES_TOKEN }}
+        run: python3 deploy.py
